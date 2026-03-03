@@ -1,0 +1,26 @@
+.rep-container {
+  background: #fff;
+  border: 1.5px solid #f4a7b9;
+}
+
+.rep-container .counter-display {
+  color: #f4a7b9;
+}
+
+.rep-container .btn-primary {
+  background: #f4a7b9;
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+  font-family: 'Georgia', serif;
+  letter-spacing: 0.5px;
+}
+
+.rep-container .btn-primary:hover {
+  background: #e8849a;
+  transform: scale(1.04);
+}

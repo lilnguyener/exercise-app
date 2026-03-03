@@ -1,25 +1,71 @@
-import logo from './logo.svg';
+import React from 'react';
+import RepetitionExercise from './components/RepetitionExercise';
+import DurationExercise from './components/DurationExercise';
 import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const exercises = [
+  { name: 'Push Ups', type: 'repetition' },
+  { name: 'Running', type: 'duration' },
+  { name: 'Planks', type: 'duration' },
+  { name: 'Swimming', type: 'duration' },
+];
+
+class App extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      selectedExercise: null
+    };
+  }
+
+  selectExercise(exercise) {
+    this.setState({ selectedExercise: exercise });
+  }
+
+  goBack() {
+    this.setState({ selectedExercise: null });
+  }
+
+  render() {
+    const { selectedExercise } = this.state;
+
+    if (selectedExercise !== null) {
+      let exerciseComponent;
+
+      if (selectedExercise.type === 'repetition') {
+        exerciseComponent = <RepetitionExercise name={selectedExercise.name} />;
+      } else {
+        exerciseComponent = <DurationExercise name={selectedExercise.name} />;
+      }
+
+      return (
+        <div className="app">
+          <button className="back-btn" onClick={() => this.goBack()}>
+            ← Back
+          </button>
+          {exerciseComponent}
+        </div>
+      );
+    }
+
+    return (
+      <div className="app">
+        <h1 className="app-title">Go Do Something!</h1>
+        <p className="app-subtitle">Select an exercise:</p>
+        <div className="menu">
+          {exercises.map((exercise) => (
+            <button
+              key={exercise.name}
+              className="menu-btn"
+              onClick={() => this.selectExercise(exercise)}
+            >
+              {exercise.name}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
 }
 
 export default App;

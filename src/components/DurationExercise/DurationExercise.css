@@ -1,0 +1,36 @@
+.dur-container {
+  background: #fff;
+  border: 1.5px solid #c4956a;
+}
+
+.dur-container .counter-display {
+  color: #c4956a;
+}
+
+.timer-display {
+  font-size: 5rem !important;
+  letter-spacing: 4px;
+}
+
+.dur-container .btn-start {
+  background: #c4956a;
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+  font-family: 'Georgia', serif;
+  letter-spacing: 0.5px;
+}
+
+.dur-container .btn-start:hover:not(:disabled) {
+  background: #a87850;
+  transform: scale(1.04);
+}
+
+.dur-container .btn-start:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
